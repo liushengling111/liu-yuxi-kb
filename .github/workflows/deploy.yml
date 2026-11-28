@@ -34,8 +34,10 @@ jobs:
       contents: read
 
   # 部署工作
+  # 只在上游仓库部署：fork 未启用 GitHub Pages 时 deploy-pages 必然失败，
+  # 而文档站属于上游站点，fork 只需要 build 验证文档可构建。
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'xerrors/Yuxi'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
