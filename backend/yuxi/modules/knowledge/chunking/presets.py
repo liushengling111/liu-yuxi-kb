@@ -30,6 +30,10 @@ CHUNK_PRESETS: dict[str, dict[str, str]] = {
         "label": "Semantic",
         "description": "语义分块：利用嵌入和聚类算法进行语义切分，并自动增强标题上下文。",
     },
+    "code": {
+        "label": "Code",
+        "description": "代码分块：按标题、代码围栏与函数/类声明边界切分，适合源码、配置与 API 文档。",
+    },
     "separator": {
         "label": "Separator",
         "description": "严格分隔：命中分隔符即切分，仅超长片段内部继续按长度切分。",

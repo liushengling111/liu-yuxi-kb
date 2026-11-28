@@ -6,6 +6,7 @@ from yuxi.modules.agents.runtime.middlewares.summary import (
     create_summary_middleware,
     create_summary_middleware_from_context,
 )
+from yuxi.modules.agents.runtime.middlewares.token_budget import TokenBudgetMiddleware
 from yuxi.modules.agents.runtime.middlewares.token_usage import TokenUsageMiddleware
 from yuxi.modules.agents.runtime.middlewares.tool_error_guard import ToolErrorGuardMiddleware
 
@@ -13,6 +14,7 @@ __all__ = [
     "ImageInputCompatibilityMiddleware",
     "NetworkRetryMiddleware",
     "SteerMiddleware",
+    "TokenBudgetMiddleware",
     "TokenUsageMiddleware",
     "ToolErrorGuardMiddleware",
     "create_memory_middleware",

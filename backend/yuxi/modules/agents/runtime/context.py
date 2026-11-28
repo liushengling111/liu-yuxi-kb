@@ -19,6 +19,7 @@ DEFAULT_SUMMARY_THRESHOLD_K = 256  # 262144 tokens（256 × 1024）
 DEFAULT_SUMMARY_KEEP_MESSAGES = 10
 DEFAULT_SUMMARY_TOOL_RESULT_TOKEN_LIMIT = 300
 DEFAULT_MAX_EXECUTION_STEPS = 2000
+DEFAULT_RUN_TOKEN_BUDGET = 0  # 0 表示不限制单次运行消耗
 DEFAULT_TOOL_RESULT_EVICTION_K_TOKENS = 3
 DEFAULT_YUXI_SUMMARY_PROMPT = """你是对话上下文压缩助手。
 你的任务是把下面的对话历史压缩成后续智能体继续工作所需的高价值上下文。
@@ -344,6 +345,20 @@ class BaseContext:
         metadata={
             "name": "模型重试次数",
             "description": "模型调用失败时的最大重试次数，默认值为 2。",
+            "type": "number",
+            "auth": "admin",
+        },
+    )
+
+    run_token_budget: int = field(
+        default=DEFAULT_RUN_TOKEN_BUDGET,
+        metadata={
+            "name": "单次运行 Token 预算",
+            "description": (
+                "单次 Agent 运行允许累计消耗的 Token 上限，达到后在模型调用边界停止执行并说明原因。"
+                "模型未回报可信用量时按上下文规模估算，该口径与账单不等价。"
+                f"0 表示不限制，默认 {DEFAULT_RUN_TOKEN_BUDGET}。"
+            ),
             "type": "number",
             "auth": "admin",
         },

@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any, NotRequired, TypedDict
 
 from yuxi.modules.knowledge.chunking.presets import map_to_internal_parser_id, normalize_chunk_preset_id
-from yuxi.modules.knowledge.chunking.ragflow_like.parsers import book, general, laws, qa, semantic, separator
+from yuxi.modules.knowledge.chunking.ragflow_like.parsers import book, code, general, laws, qa, semantic, separator
 from yuxi.modules.knowledge.chunking.source_spans import SourceSpanLocator
 
 
@@ -86,6 +86,8 @@ def _dispatch_markdown_parser(preset_id: str, filename: str, markdown_content: s
         return laws.chunk_markdown(filename, markdown_content, parser_config)
     if parser_id == "semantic":
         return semantic.chunk_markdown(markdown_content, parser_config)
+    if parser_id == "code":
+        return code.chunk_markdown(markdown_content, parser_config)
     if parser_id == "separator":
         return separator.chunk_markdown(markdown_content, parser_config)
 

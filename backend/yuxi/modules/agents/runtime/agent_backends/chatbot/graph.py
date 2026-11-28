@@ -13,6 +13,7 @@ from yuxi.modules.agents.runtime.middlewares import (
     ImageInputCompatibilityMiddleware,
     NetworkRetryMiddleware,
     SteerMiddleware,
+    TokenBudgetMiddleware,
     TokenUsageMiddleware,
     ToolErrorGuardMiddleware,
     create_memory_middleware,
@@ -75,6 +76,8 @@ async def _build_middlewares(context, backend, *, cleanup_model=None):
     middlewares.append(ImageInputCompatibilityMiddleware())
     # 统计经过授权和图片转换后实际交给 provider 的请求。
     middlewares.append(TokenUsageMiddleware())
+    # 预算熔断读取上一轮用量快照，紧跟其 Owner 放置，避免快照结构变更时漏改。
+    middlewares.append(TokenBudgetMiddleware())
     context.middleware_tool_names = {tool.name for middleware in middlewares for tool in getattr(middleware, "tools", [])}
     return middlewares
 

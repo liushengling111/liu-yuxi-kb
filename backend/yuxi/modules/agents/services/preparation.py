@@ -31,6 +31,7 @@ MANIFEST_SCHEMA_VERSION = 2
 # 直接进入 manifest 的关键 limit 字段；未列出的 context 字段只以 config_digest 形式存在。
 MANIFEST_LIMIT_FIELDS = (
     "max_execution_steps",
+    "run_token_budget",
     "model_retry_times",
     "summary_threshold",
     "summary_keep_messages",
