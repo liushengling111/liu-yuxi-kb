@@ -12,6 +12,15 @@ Yuxi is a self-hosted, multi-tenant knowledge agent platform. It brings knowledg
 
 [Project home](https://xerrors.github.io/Yuxi/) · [Quick start](https://xerrors.github.io/Yuxi/intro/quick-start) · [Demo video](https://www.bilibili.com/video/BV1erE26iEgv/) · [Releases](https://github.com/xerrors/Yuxi/releases) · [中文](README.md)
 
+> **This repository is a personal fork** of [xerrors/Yuxi](https://github.com/xerrors/Yuxi) v0.8.0 (MIT).
+> Upstream code and documentation are kept as-is; two capabilities are added on top so the
+> difference stays reviewable and mergeable against upstream:
+>
+> - **Run-level token budget breaker**: `TokenBudgetMiddleware` reads the per-Run usage snapshot at the model-call boundary and stops the run with an explainable failure terminal once `run_token_budget` is reached. Disabled by default; existing agents are unaffected.
+> - **`code` chunking preset**: splits source documents at Markdown headings and function/class/SQL declarations so a declaration stays in the same chunk as its body. Measured on 60 Python files and 721 logical units: declaration-intact rate rose from 86.7% to 98.8%.
+>
+> See the [decision record](docs/develop-guides/decisions/implemented/2026-11-28-run-token-budget-and-code-chunking.md) for trade-offs, negative tests and unverified scope.
+
 ## What Yuxi Can Do
 
 Yuxi is built for teams that need control over their data, models, and permissions:
