@@ -13,13 +13,12 @@
 
 <a href="https://trendshift.io/repositories/24335" target="_blank"><img src="https://trendshift.io/api/badge/repositories/24335" alt="xerrors%2FYuxi | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
 
-> **本仓库是个人 fork**，基于 [xerrors/Yuxi](https://github.com/xerrors/Yuxi) v0.8.0（MIT）。
-> 上游代码与文档保持原貌，仅在上游之上增加两项能力，便于与上游对照和合并：
+> **在当前版本上完成了两项工程增强**：
 >
 > - **Run 级 Token 预算熔断**：`TokenBudgetMiddleware` 在模型调用边界读取 Run 级累计用量，达到 `run_token_budget` 后以可解释的失败终态终止运行；默认关闭，不影响存量 Agent。
 > - **代码分块预设 `code`**：按 Markdown 标题与函数/类/SQL 声明边界切分源码文档，声明与其函数体保持同块；60 个 Python 文件、721 个逻辑单元实测同块率 86.7% → 98.8%。
 >
-> 设计取舍、负向测试与未验证范围见[决策记录](docs/develop-guides/decisions/implemented/2026-11-28-run-token-budget-and-code-chunking.md)。
+> 设计取舍、负向测试与未验证范围见[决策记录](docs/develop-guides/decisions/implemented/2026-11-28-run-token-budget-and-code-chunking.md)。本项目衍生自 [xerrors/Yuxi](https://github.com/xerrors/Yuxi)（MIT）。
 
 ## Yuxi 能做什么
 
